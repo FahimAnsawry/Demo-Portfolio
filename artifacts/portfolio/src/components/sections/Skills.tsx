@@ -38,12 +38,6 @@ export function Skills() {
     <SectionWrapper id="skills" className="bg-secondary/20 border-y border-border/50">
       <div className="text-center max-w-3xl mx-auto mb-16">
         <h2 className="text-sm font-bold tracking-widest uppercase text-primary mb-2">Technical Skills</h2>
-        <h3 className="text-3xl md:text-5xl font-display font-bold tracking-tight mb-6">
-          Tools I use to build.
-        </h3>
-        <p className="text-lg text-muted-foreground">
-          A focused stack built around the modern React ecosystem — designed for scalable, performant web applications.
-        </p>
       </div>
 
       <motion.div
