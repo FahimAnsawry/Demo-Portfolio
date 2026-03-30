@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -10,9 +10,30 @@ const NAV_LINKS = [
   { name: "Contact", href: "#contact" },
 ];
 
+function useTheme() {
+  const [isLight, setIsLight] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return localStorage.getItem("theme") === "light";
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isLight) {
+      root.classList.add("light");
+      localStorage.setItem("theme", "light");
+    } else {
+      root.classList.remove("light");
+      localStorage.setItem("theme", "dark");
+    }
+  }, [isLight]);
+
+  return { isLight, toggle: () => setIsLight((v) => !v) };
+}
+
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { isLight, toggle } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,15 +56,15 @@ export function Navbar() {
     <header
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent",
-        isScrolled 
-          ? "bg-background/80 backdrop-blur-md border-border/50 shadow-sm" 
+        isScrolled
+          ? "bg-background/80 backdrop-blur-md border-border/50 shadow-sm"
           : "bg-transparent py-4"
       )}
     >
       <div className="container mx-auto px-4 md:px-6 max-w-7xl">
         <div className="flex items-center justify-between h-16">
-          <a 
-            href="#hero" 
+          <a
+            href="#hero"
             onClick={(e) => scrollToSection(e, "#hero")}
             className="text-xl font-display font-bold tracking-tight hover:text-primary transition-colors"
           >
@@ -51,7 +72,7 @@ export function Navbar() {
           </a>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-6">
             <ul className="flex items-center gap-6">
               {NAV_LINKS.map((link) => (
                 <li key={link.name}>
@@ -65,7 +86,17 @@ export function Navbar() {
                 </li>
               ))}
             </ul>
-            <Button 
+
+            {/* Theme toggle */}
+            <button
+              onClick={toggle}
+              aria-label="Toggle theme"
+              className="w-9 h-9 flex items-center justify-center rounded-full border border-border/60 bg-secondary/50 text-muted-foreground hover:text-foreground hover:border-primary/50 hover:bg-secondary transition-all"
+            >
+              {isLight ? <Moon size={16} /> : <Sun size={16} />}
+            </button>
+
+            <Button
               onClick={() => {
                 document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
               }}
@@ -75,14 +106,23 @@ export function Navbar() {
             </Button>
           </nav>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            className="md:hidden p-2 text-foreground"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {/* Mobile right side */}
+          <div className="md:hidden flex items-center gap-2">
+            <button
+              onClick={toggle}
+              aria-label="Toggle theme"
+              className="w-9 h-9 flex items-center justify-center rounded-full border border-border/60 bg-secondary/50 text-muted-foreground hover:text-foreground transition-all"
+            >
+              {isLight ? <Moon size={16} /> : <Sun size={16} />}
+            </button>
+            <button
+              className="p-2 text-foreground"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label="Toggle menu"
+            >
+              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -100,7 +140,7 @@ export function Navbar() {
                 {link.name}
               </a>
             ))}
-            <Button 
+            <Button
               className="w-full mt-2"
               onClick={() => {
                 document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });

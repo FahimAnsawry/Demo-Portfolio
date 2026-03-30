@@ -6,7 +6,7 @@ const SKILL_CATEGORIES = [
   {
     label: "Languages",
     icon: Code2,
-    skills: ["JavaScript", "TypeScript", "C++"],
+    skills: ["JavaScript", "TypeScript"],
   },
   {
     label: "Front End",
