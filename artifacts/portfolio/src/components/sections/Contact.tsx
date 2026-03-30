@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Loader2, Mail, MapPin } from "lucide-react";
+import { Loader2, Mail, MapPin, Github, Linkedin, Twitter } from "lucide-react";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -15,7 +15,8 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { useToast } from "@/hooks/use-toast";
+import { useState } from "react";
+import { CheckCircle2, AlertCircle } from "lucide-react";
 import { useSubmitContact } from "@/hooks/use-contact";
 
 const contactSchema = z.object({
@@ -27,7 +28,8 @@ const contactSchema = z.object({
 type ContactFormValues = z.infer<typeof contactSchema>;
 
 export function Contact() {
-  const { toast } = useToast();
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const submitContact = useSubmitContact();
   
   const form = useForm<ContactFormValues>({
@@ -40,20 +42,15 @@ export function Contact() {
   });
 
   function onSubmit(data: ContactFormValues) {
+    setSuccessMessage(null);
+    setErrorMessage(null);
     submitContact.mutate(data, {
       onSuccess: () => {
-        toast({
-          title: "Message sent successfully!",
-          description: "Thanks for reaching out. I'll get back to you soon.",
-        });
+        setSuccessMessage("Message sent successfully! I'll get back to you soon.");
         form.reset();
       },
       onError: () => {
-        toast({
-          title: "Something went wrong.",
-          description: "Failed to send message. Please try again.",
-          variant: "destructive",
-        });
+        setErrorMessage("Failed to send message. Please try again.");
       }
     });
   }
@@ -95,6 +92,40 @@ export function Contact() {
                 <p className="text-sm font-medium text-muted-foreground">Location</p>
                 <p className="text-lg font-semibold">Remote / Global</p>
               </div>
+            </div>
+          </div>
+
+          {/* Social Links */}
+          <div>
+            <p className="text-sm font-medium text-muted-foreground mb-4">Find me on</p>
+            <div className="flex items-center gap-3">
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-secondary/50 border border-border/50 text-muted-foreground hover:text-foreground hover:border-primary/50 hover:bg-secondary transition-all"
+              >
+                <Github size={18} />
+                <span className="text-sm font-medium">GitHub</span>
+              </a>
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-secondary/50 border border-border/50 text-muted-foreground hover:text-foreground hover:border-primary/50 hover:bg-secondary transition-all"
+              >
+                <Linkedin size={18} />
+                <span className="text-sm font-medium">LinkedIn</span>
+              </a>
+              <a
+                href="https://twitter.com"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-secondary/50 border border-border/50 text-muted-foreground hover:text-foreground hover:border-primary/50 hover:bg-secondary transition-all"
+              >
+                <Twitter size={18} />
+                <span className="text-sm font-medium">Twitter</span>
+              </a>
             </div>
           </div>
         </div>
@@ -151,6 +182,19 @@ export function Contact() {
                   )}
                 />
                 
+                {successMessage && (
+                  <div role="alert" className="flex items-start gap-3 rounded-xl bg-green-500/10 border border-green-500/30 text-green-400 px-4 py-3 text-sm font-medium">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                    {successMessage}
+                  </div>
+                )}
+                {errorMessage && (
+                  <div role="alert" className="flex items-start gap-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 px-4 py-3 text-sm font-medium">
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                    {errorMessage}
+                  </div>
+                )}
+
                 <Button 
                   type="submit" 
                   size="lg" 
