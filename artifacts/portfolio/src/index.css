@@ -131,6 +131,10 @@
     @apply border-border;
   }
 
+  button, [role="button"], a {
+    cursor: pointer;
+  }
+
   html {
     scroll-behavior: smooth;
   }
