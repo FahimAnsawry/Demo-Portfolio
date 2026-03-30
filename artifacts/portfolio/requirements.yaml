@@ -1,0 +1,13 @@
+packages:
+  "framer-motion": "For premium scroll animations and page transitions"
+  "react-hook-form": "For contact form state management"
+  "@hookform/resolvers": "For Zod schema validation in the contact form"
+
+images:
+  - path: "artifacts/portfolio/public/images/hero-bg.png"
+    description: "Dark, minimal, premium SaaS abstract background with deep indigo and violet glows, very subtle, high contrast, elegant noise texture, 16:9"
+    aspect_ratio: "16:9"
+
+notes:
+  - This is a pure frontend portfolio, so the contact form uses a simulated mutation hook instead of a real API endpoint.
+  - Dark mode is enforced by default via CSS variables on the :root element to ensure a premium dark SaaS aesthetic.

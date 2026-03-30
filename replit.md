@@ -21,7 +21,8 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 ```text
 artifacts-monorepo/
 ├── artifacts/              # Deployable applications
-│   └── api-server/         # Express API server
+│   ├── api-server/         # Express API server
+│   └── portfolio/          # Personal portfolio website (React + Vite, dark mode)
 ├── lib/                    # Shared libraries
 │   ├── api-spec/           # OpenAPI spec + Orval codegen config
 │   ├── api-client-react/   # Generated React Query hooks
@@ -90,6 +91,20 @@ Generated Zod schemas from the OpenAPI spec (e.g. `HealthCheckResponse`). Used b
 ### `lib/api-client-react` (`@workspace/api-client-react`)
 
 Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHealthCheck`, `healthCheck`).
+
+### `artifacts/portfolio` (`@workspace/portfolio`)
+
+Personal portfolio website for Fahim Ansary, Web Developer.
+
+- **Stack**: React + Vite, Tailwind CSS v4, shadcn/ui, framer-motion
+- **Route**: `/` (served at root)
+- **Mode**: Dark-only (enforced via CSS variables on `:root`)
+- **Sections**: Hero, About, Skills, Services, Testimonials, Contact, Footer
+- **Components**: `src/components/layout/` (Navbar, Footer), `src/components/sections/` (Hero, About, Skills, Services, Testimonials, Contact), `src/components/ui/section-wrapper.tsx`
+- **Hooks**: `src/hooks/use-contact.ts` — simulated mutation for contact form (frontend-only, no API)
+- **Font**: Inter (body), Plus Jakarta Sans (display/headings)
+- **Animations**: framer-motion `whileInView` entrance animations on all sections
+- `pnpm --filter @workspace/portfolio run dev` — start dev server
 
 ### `scripts` (`@workspace/scripts`)
 
