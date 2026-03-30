@@ -90,7 +90,7 @@ export function Contact() {
               </div>
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Location</p>
-                <p className="text-lg font-semibold">Remote / Global</p>
+                <p className="text-lg font-semibold">Dhaka, Bangladesh</p>
               </div>
             </div>
           </div>
